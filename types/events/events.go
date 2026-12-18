@@ -41,6 +41,11 @@ type QR struct {
 	Codes []string
 }
 
+type RotateADVSecret struct {
+	OldSecret string
+	NewSecret string
+}
+
 // PairSuccess is emitted after the QR code has been scanned with the phone and the handshake has
 // been completed. Note that this is generally followed by a websocket reconnection, so you should
 // wait for the Connected before trying to send anything.
@@ -80,6 +85,13 @@ type PairPasskeyError struct {
 type PairPasskeyConfirmation struct {
 	Code          string
 	SkipHandoffUX bool
+}
+
+// PairCodeRefresh is emitted when the primary device asks the companion to refresh the pairing code.
+// The client should call Client.PairPhone again (with showPushNotification=false) to get a new code,
+// or let the user request a new code manually if ForceManualRefresh is true.
+type PairCodeRefresh struct {
+	ForceManualRefresh bool
 }
 
 // QRScannedWithoutMultidevice is emitted when the pairing QR code is scanned, but the phone didn't have multidevice enabled.
@@ -283,8 +295,9 @@ const (
 type UnavailableType string
 
 const (
-	UnavailableTypeUnknown  UnavailableType = ""
-	UnavailableTypeViewOnce UnavailableType = "view_once"
+	UnavailableTypeUnknown    UnavailableType = ""
+	UnavailableTypeViewOnce   UnavailableType = "view_once"
+	UnavailableTypeSenderDrop UnavailableType = "sender_drop"
 )
 
 // UndecryptableMessage is emitted when receiving a new message that failed to decrypt.
@@ -324,8 +337,12 @@ type Message struct {
 	IsViewOnceV2Extension bool // True if the message was unwrapped from a ViewOnceMessageV2Extension
 	IsDocumentWithCaption bool // True if the message was unwrapped from a DocumentWithCaptionMessage
 	IsLottieSticker       bool // True if the message was unwrapped from a LottieStickerMessage
+	IsAudioSticker        bool // True if the message was unwrapped from an AudioStickerMessage
+	IsGroupMentioned      bool // True if the message was unwrapped from a GroupMentionedMessage
+	IsBotForwarded        bool // True if the message was unwrapped from a BotForwardedMessage
 	IsBotInvoke           bool // True if the message was unwrapped from a BotInvokeMessage
 	IsEdit                bool // True if the message was unwrapped from an EditedMessage
+	IsSpoiler             bool // True if the message was unwrapped from a SpoilerMessage
 
 	// If this event was parsed from a WebMessageInfo (i.e. from a history sync or unavailable message request), the source data is here.
 	SourceWebMsg *waWeb.WebMessageInfo
@@ -368,6 +385,10 @@ func (evt *FBMessage) GetArmadillo() *waArmadilloApplication.Armadillo {
 	return nil
 }
 
+func UnwrapMessage(evt *waE2E.Message) *waE2E.Message {
+	return (&Message{RawMessage: evt}).UnwrapRaw().Message
+}
+
 // UnwrapRaw fills the Message, IsEphemeral and IsViewOnce fields based on the raw message in the RawMessage field.
 func (evt *Message) UnwrapRaw() *Message {
 	evt.Message = evt.RawMessage
@@ -400,6 +421,22 @@ func (evt *Message) UnwrapRaw() *Message {
 		evt.IsViewOnce = true
 		evt.IsViewOnceV2 = true
 		evt.IsViewOnceV2Extension = true
+	}
+	if evt.Message.GetSpoilerMessage().GetMessage() != nil {
+		evt.Message = evt.Message.GetSpoilerMessage().GetMessage()
+		evt.IsSpoiler = true
+	}
+	if evt.Message.GetBotForwardedMessage().GetMessage() != nil {
+		evt.Message = evt.Message.GetBotForwardedMessage().GetMessage()
+		evt.IsBotForwarded = true
+	}
+	if evt.Message.GetGroupMentionedMessage().GetMessage() != nil {
+		evt.Message = evt.Message.GetGroupMentionedMessage().GetMessage()
+		evt.IsGroupMentioned = true
+	}
+	if evt.Message.GetAudioStickerMessage().GetMessage() != nil {
+		evt.Message = evt.Message.GetAudioStickerMessage().GetMessage()
+		evt.IsAudioSticker = true
 	}
 	if evt.Message.GetLottieStickerMessage().GetMessage() != nil {
 		evt.Message = evt.Message.GetLottieStickerMessage().GetMessage()
@@ -651,6 +688,15 @@ type NewsletterMuteChange struct {
 	Mute types.NewsletterMuteState `json:"mute"`
 }
 
+type NewsletterMilestone struct {
+	Mex             MexNotificationData   `json:"-"`
+	ID              types.JID             `json:"newsletter_id"`
+	MessageServerID types.MessageServerID `json:"message_server_id,string"`
+	Type            string                `json:"type"`
+	Value           int                   `json:"value"`
+	ReactionCode    string                `json:"reaction_code"`
+}
+
 type NewsletterLiveUpdate struct {
 	JID      types.JID
 	Time     time.Time
@@ -660,6 +706,6 @@ type NewsletterLiveUpdate struct {
 type NotifyAccountReachoutTimelock struct {
 	Mex                 MexNotificationData `json:"-"`
 	EnforcementType     string              `json:"enforcement_type,omitempty"`
-	IsActive            bool                `json:"is_active,omitempty"`
+	IsActive            bool                `json:"is_active,omitzero"`
 	TimeEnforcementEnds jsontime.UnixString `json:"time_enforcement_ends,omitzero"`
 }

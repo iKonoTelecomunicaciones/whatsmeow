@@ -202,7 +202,7 @@ const file_waGroupMembershipFormSubmission_WAWebProtobufsGroupMembershipFormSubm
 	"\x06answer\x18\x02 \x01(\tR\x06answer\"Z\n" +
 	"\"GroupMembershipFormMemberTagAnswer\x12\x16\n" +
 	"\x06prompt\x18\x01 \x01(\tR\x06prompt\x12\x1c\n" +
-	"\tmemberTag\x18\x02 \x01(\tR\tmemberTagB;Z9github.com/iKonoTelecomunicaciones/whatsmeow/proto/waGroupMembershipFormSubmission"
+	"\tmemberTag\x18\x02 \x01(\tR\tmemberTagBTZRgithub.com/iKonoTelecomunicaciones/whatsmeow/proto/waGroupMembershipFormSubmission"
 
 var (
 	file_waGroupMembershipFormSubmission_WAWebProtobufsGroupMembershipFormSubmission_proto_rawDescOnce sync.Once

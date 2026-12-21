@@ -9740,7 +9740,7 @@ const file_waAITee_WAWebProtobufsAITee_proto_rawDesc = "" +
 	"\tAgeStatus\x12\x0f\n" +
 	"\vAGE_UNKNOWN\x10\x00\x12\x0f\n" +
 	"\vAGE_OVER_18\x10\x01\x12\x10\n" +
-	"\fAGE_UNDER_18\x10\x02B#Z!github.com/iKonoTelecomunicaciones/whatsmeow/proto/waAITeeb\x06proto3"
+	"\fAGE_UNDER_18\x10\x02B<Z:github.com/iKonoTelecomunicaciones/whatsmeow/proto/waAITeeb\x06proto3"
 
 var (
 	file_waAITee_WAWebProtobufsAITee_proto_rawDescOnce sync.Once

@@ -154,7 +154,7 @@ const file_waGroupEncKey_WAWebProtobufsGroupEncKey_proto_rawDesc = "" +
 	"\rkemCiphertext\x18\x04 \x01(\fR\rkemCiphertext\"l\n" +
 	"\x18MembershipFormPublicKeys\x12&\n" +
 	"\x0emlKemPublicKey\x18\x01 \x01(\fR\x0emlKemPublicKey\x12(\n" +
-	"\x0fx25519PublicKey\x18\x02 \x01(\fR\x0fx25519PublicKeyB)Z'github.com/iKonoTelecomunicaciones/whatsmeow/proto/waGroupEncKey"
+	"\x0fx25519PublicKey\x18\x02 \x01(\fR\x0fx25519PublicKeyBBZ@github.com/iKonoTelecomunicaciones/whatsmeow/proto/waGroupEncKey"
 
 var (
 	file_waGroupEncKey_WAWebProtobufsGroupEncKey_proto_rawDescOnce sync.Once

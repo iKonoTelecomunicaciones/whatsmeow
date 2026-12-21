@@ -1108,7 +1108,7 @@ const file_waAttestPolicy_WAWebProtobufsAttestPolicy_proto_rawDesc = "" +
 	"\x10NodeIdentityType\x12\x1e\n" +
 	"\x1aNODE_IDENTITY_TYPE_UNKNOWN\x10\x00\x12 \n" +
 	"\x1cNODE_IDENTITY_TYPE_VCEK_HASH\x10\x01\x12\x1e\n" +
-	"\x1aNODE_IDENTITY_TYPE_CHIP_ID\x10\x02B*Z(github.com/iKonoTelecomunicaciones/whatsmeow/proto/waAttestPolicyb\x06proto3"
+	"\x1aNODE_IDENTITY_TYPE_CHIP_ID\x10\x02BCZAgithub.com/iKonoTelecomunicaciones/whatsmeow/proto/waAttestPolicyb\x06proto3"
 
 var (
 	file_waAttestPolicy_WAWebProtobufsAttestPolicy_proto_rawDescOnce sync.Once

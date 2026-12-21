@@ -4647,7 +4647,7 @@ const file_waWebLabyrinthWaWasm_WAWebLabyrinthWaWasm_proto_rawDesc = "" +
 	"\x19prepareAddPeerDeviceInput\x18\r \x01(\v2/.WAWebLabyrinthWaWasm.PrepareAddPeerDeviceInputH\x00R\x19prepareAddPeerDeviceInput\x12\x87\x01\n" +
 	"!companionTestMessageThreadIDInput\x18\x0e \x01(\v27.WAWebLabyrinthWaWasm.CompanionTestMessageThreadIdInputH\x00R!companionTestMessageThreadIDInput\x12~\n" +
 	"\x1eparseCompanionTestMessageInput\x18\x0f \x01(\v24.WAWebLabyrinthWaWasm.ParseCompanionTestMessageInputH\x00R\x1eparseCompanionTestMessageInputB\x0e\n" +
-	"\fcommandInputB0Z.github.com/iKonoTelecomunicaciones/whatsmeow/proto/waWebLabyrinthWaWasm"
+	"\fcommandInputBIZGgithub.com/iKonoTelecomunicaciones/whatsmeow/proto/waWebLabyrinthWaWasm"
 
 var (
 	file_waWebLabyrinthWaWasm_WAWebLabyrinthWaWasm_proto_rawDescOnce sync.Once

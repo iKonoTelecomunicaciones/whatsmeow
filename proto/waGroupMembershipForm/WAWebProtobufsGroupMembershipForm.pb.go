@@ -136,7 +136,7 @@ const file_waGroupMembershipForm_WAWebProtobufsGroupMembershipForm_proto_rawDesc
 	"\x0fmemberTagPrompt\x18\x02 \x01(\tR\x0fmemberTagPrompt\x12$\n" +
 	"\rschemaVersion\x18\x03 \x01(\rR\rschemaVersion\"1\n" +
 	"\x1bGroupMembershipFormQuestion\x12\x12\n" +
-	"\x04text\x18\x01 \x01(\tR\x04textB1Z/github.com/iKonoTelecomunicaciones/whatsmeow/proto/waGroupMembershipForm"
+	"\x04text\x18\x01 \x01(\tR\x04textBJZHgithub.com/iKonoTelecomunicaciones/whatsmeow/proto/waGroupMembershipForm"
 
 var (
 	file_waGroupMembershipForm_WAWebProtobufsGroupMembershipForm_proto_rawDescOnce sync.Once

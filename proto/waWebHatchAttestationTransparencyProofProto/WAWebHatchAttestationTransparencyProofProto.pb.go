@@ -589,7 +589,7 @@ const file_waWebHatchAttestationTransparencyProofProto_WAWebHatchAttestationTran
 	"\x06digest\x18\x06 \x01(\fR\x06digest\x12\x10\n" +
 	"\x03aad\x18\a \x01(\fR\x03aad\"#\n" +
 	"\x03AAD\x12\x1c\n" +
-	"\ttimestamp\x18\x01 \x01(\x04R\ttimestampBGZEgithub.com/iKonoTelecomunicaciones/whatsmeow/proto/waWebHatchAttestationTransparencyProofProto"
+	"\ttimestamp\x18\x01 \x01(\x04R\ttimestampB`Z^github.com/iKonoTelecomunicaciones/whatsmeow/proto/waWebHatchAttestationTransparencyProofProto"
 
 var (
 	file_waWebHatchAttestationTransparencyProofProto_WAWebHatchAttestationTransparencyProofProto_proto_rawDescOnce sync.Once
